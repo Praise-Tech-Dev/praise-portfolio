@@ -18,10 +18,11 @@ import shedaAcademy from "@/assets/img/sheda-academy.webp";
 import agricare from "@/assets/img/agricare-swagger.webp";
 import profileHero from "@/assets/img/profile-hero.webp";
 import profileAbout from "@/assets/img/profile-about.webp";
+import autoSecure from "@/assets/img/autosecure.webp";
 
 export const img = {
   storeStats, storeProducts, storeAddProduct, storeDeleteProduct, storeUsers,
   storeSuspendUser, storeOrders, storeCreateOrder, storeSearch,
   nomnomRecipes, nomnomDetail, goodfood, shedaHero, shedaOfferings, shedaAcademy,
-  agricare, profileHero, profileAbout,
+  agricare, profileHero, profileAbout, autoSecure,
 };

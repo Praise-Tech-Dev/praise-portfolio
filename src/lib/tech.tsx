@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import {
-  SiCss, SiDjango, SiGooglecolab, SiHtml5, SiJavascript, SiPostgresql, SiPostman,
+  SiCss, SiDjango, SiFramer, SiGooglecolab, SiHtml5, SiJavascript, SiPostgresql, SiPostman,
   SiPython, SiReact, SiReactquery, SiReactrouter, SiReacthookform, SiSqlite,
   SiTailwindcss, SiTanstack, SiTensorflow, SiTypescript, SiUltralytics, SiVite,
   SiWhatsapp, SiZod,
@@ -17,7 +17,7 @@ import { FaChartLine, FaDatabase, FaLayerGroup, FaPlug } from "react-icons/fa6";
  */
 export type TechId =
   | "react" | "typescript" | "javascript" | "html5" | "css3" | "tailwind" | "vite"
-  | "reactRouter" | "tanstackQuery" | "tanstackStore" | "recharts" | "reactHookForm"
+  | "reactRouter" | "tanstackQuery" | "tanstackStore" | "recharts" | "framerMotion" | "reactHookForm"
   | "zod" | "zustand" | "indexedDb" | "python" | "django" | "drf" | "sqlite"
   | "postgresql" | "restApi" | "postman" | "whatsapp" | "tensorflow" | "yolo" | "colab";
 
@@ -35,6 +35,7 @@ export const TECH: Record<TechId, Tech> = {
   tanstackQuery: { name: "TanStack Query", icon: SiReactquery, color: "#FF4154" },
   tanstackStore: { name: "TanStack Store", icon: SiTanstack, color: "#5B6B85", colorDark: "#9FB0CC" },
   recharts: { name: "Recharts", icon: FaChartLine, color: "#22A6B3" },
+  framerMotion: { name: "Framer Motion", icon: SiFramer, color: "#0055FF", colorDark: "#0055FF" },
   reactHookForm: { name: "React Hook Form", icon: SiReacthookform, color: "#EC5990" },
   zod: { name: "Zod", icon: SiZod, color: "#3E67B1", colorDark: "#6B94E0" },
   zustand: { name: "Zustand", icon: FaLayerGroup, color: "#8A6A4F", colorDark: "#C9A98A" },

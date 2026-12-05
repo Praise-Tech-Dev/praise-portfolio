@@ -18,7 +18,7 @@ export const experience: ExperienceEntry[] = [
     period: "August 2026 – Present",
     current: true,
     points: [
-      "Built a recipe application with API integration, browsing, search, filtering, sorting, pagination and recipe details using React, TypeScript and Tailwind CSS.",
+      "Built a recipe application with API integration, browsing, search, filtering, sorting, pagination and recipe details using React, JavaScript and Tailwind CSS.",
       "Built an analytics dashboard with dynamic line, pie and grouped bar charts using Recharts to visualise data and statistics.",
       "Implemented TanStack Query and TanStack Store for server-state caching, API requests and shared client-side state.",
     ],
@@ -40,7 +40,7 @@ export const experience: ExperienceEntry[] = [
     location: "Ibadan, Nigeria",
     period: "March 2025 – May 2025",
     points: [
-      "Built a responsive e-commerce website with React and Tailwind CSS, implementing product listings, product cards, categories and user interactions.",
+      "Built a responsive e-commerce website with React, JavaScript and Tailwind CSS, implementing product listings, product cards, categories and user interactions.",
     ],
   },
 ];

@@ -109,9 +109,21 @@ export const projects: Project[] = [
     status: "Frontend complete · custom backend planned",
     summary:
       "Built a responsive e-commerce management dashboard using React and TypeScript, integrating FakeStoreAPI to manage product and user data through interactive interfaces.",
-    tech: ["react", "typescript", "tailwind", "zustand", "indexedDb", "tanstackQuery", "recharts", "reactHookForm", "zod"],
+    tech: [
+      "react",
+      "typescript",
+      "tailwind",
+      "zustand",
+      "indexedDb",
+      "tanstackQuery",
+      "recharts",
+      "reactHookForm",
+      "zod",
+    ],
     featured: true,
-    links: { code: "https://github.com/Praise-Tech-Dev/Store_Manager_Dashboard" },
+    links: {
+      code: "https://github.com/Praise-Tech-Dev/Store_Manager_Dashboard",
+    },
     cover: storeGallery[0],
     gallery: storeGallery,
     caseStudy: {
@@ -131,11 +143,26 @@ export const projects: Project[] = [
         "Duplicate checks: SKU uniqueness for products and email uniqueness for users, plus handling for suspending your own account",
       ],
       implementation: [
-        { title: "Server state", body: "TanStack Query handles requests to FakeStoreAPI, caching and refetching." },
-        { title: "Client state and persistence", body: "Zustand holds shared client state. It is persisted to IndexedDB, so changes made in the interface survive a page reload." },
-        { title: "Forms and validation", body: "React Hook Form with Zod schemas drives the create and edit modals, so validation rules live next to the data shape they describe." },
-        { title: "Charts and statistics", body: "Recharts renders the visualisations. The statistics are calculated on the client from the available cart, product and user data; they are sample figures, not real business analytics." },
-        { title: "Interface", body: "React Router for pages, Tailwind CSS for styling, and Vite as the build tool." },
+        {
+          title: "Server state",
+          body: "TanStack Query handles requests to FakeStoreAPI, caching and refetching.",
+        },
+        {
+          title: "Client state and persistence",
+          body: "Zustand holds shared client state. It is persisted to IndexedDB, so changes made in the interface survive a page reload.",
+        },
+        {
+          title: "Forms and validation",
+          body: "React Hook Form with Zod schemas drives the create and edit modals, so validation rules live next to the data shape they describe.",
+        },
+        {
+          title: "Charts and statistics",
+          body: "Recharts renders the visualisations. The statistics are calculated on the client from the available cart, product and user data; they are sample figures, not real business analytics.",
+        },
+        {
+          title: "Interface",
+          body: "React Router for pages, Tailwind CSS for styling, and Vite as the build tool.",
+        },
       ],
       decisions: [
         {
@@ -172,18 +199,21 @@ export const projects: Project[] = [
     cover: {
       src: img.nomnomRecipes,
       alt: "NomNom recipe list with search, tag, meal type and sort controls, a recently viewed row and a grid of recipe cards.",
-      caption: "Recipe list with search, filters, sorting, view toggle and pagination.",
+      caption:
+        "Recipe list with search, filters, sorting, view toggle and pagination.",
     },
     gallery: [
       {
         src: img.nomnomRecipes,
         alt: "NomNom recipe list with search, tag, meal type and sort controls, a recently viewed row and a grid of recipe cards.",
-        caption: "Recipe list: recently viewed row, search, filters, sorting, grid or compact view, and pagination.",
+        caption:
+          "Recipe list: recently viewed row, search, filters, sorting, grid or compact view, and pagination.",
       },
       {
         src: img.nomnomDetail,
         alt: "NomNom recipe detail page with an ingredient checklist, instructions, tags and related recipes.",
-        caption: "Recipe detail: ingredient checklist, instructions, tags and related recipes.",
+        caption:
+          "Recipe detail: ingredient checklist, instructions, tags and related recipes.",
       },
     ],
     caseStudy: {
@@ -205,15 +235,36 @@ export const projects: Project[] = [
         "Vitest tests",
       ],
       implementation: [
-        { title: "Server state", body: "TanStack Query handles API data, caching, pagination and query keys." },
-        { title: "Client state", body: "TanStack Store holds saved recipe IDs, recently viewed IDs and drawer state." },
-        { title: "URL as state", body: "Search, filter and sort values live in the URL, so a filtered view can be reloaded or shared." },
-        { title: "Structure", body: "A feature-first folder layout, with React Router, Tailwind CSS and Vite, and the DummyJSON API through the Fetch API." },
+        {
+          title: "Server state",
+          body: "TanStack Query handles API data, caching, pagination and query keys.",
+        },
+        {
+          title: "Client state",
+          body: "TanStack Store holds saved recipe IDs, recently viewed IDs and drawer state.",
+        },
+        {
+          title: "URL as state",
+          body: "Search, filter and sort values live in the URL, so a filtered view can be reloaded or shared.",
+        },
+        {
+          title: "Structure",
+          body: "A feature-first folder layout, with React Router, Tailwind CSS and Vite, and the DummyJSON API through the Fetch API.",
+        },
       ],
       decisions: [
-        { title: "Debounce before fetching", body: "Search waits 400ms after the last keystroke before it updates, which avoids a request per character." },
-        { title: "Prefetch on hover", body: "Hovering a recipe starts loading its details, so opening it feels faster." },
-        { title: "Two kinds of state, two tools", body: "Data that comes from the server and data that only exists in the browser are managed separately." },
+        {
+          title: "Debounce before fetching",
+          body: "Search waits 400ms after the last keystroke before it updates, which avoids a request per character.",
+        },
+        {
+          title: "Prefetch on hover",
+          body: "Hovering a recipe starts loading its details, so opening it feels faster.",
+        },
+        {
+          title: "Two kinds of state, two tools",
+          body: "Data that comes from the server and data that only exists in the browser are managed separately.",
+        },
       ],
       challenges: [
         {
@@ -232,7 +283,7 @@ export const projects: Project[] = [
     status: "Delivered during internship · Jan – Mar 2026",
     summary:
       "Developed frontend interfaces for the ShedaHouse company website, presenting its services, agency, academy, community and creative offerings.",
-    tech: ["react", "tailwind", "vite"],
+    tech: ["react", "javascript", "tailwind", "vite", "framerMotion"],
     featured: true,
     links: { live: "https://sheda-house.netlify.app/" },
     cover: {
@@ -249,7 +300,8 @@ export const projects: Project[] = [
       {
         src: img.shedaOfferings,
         alt: "ShedaHouse 'What we do' section presenting the academy offering with previous and next controls.",
-        caption: "'What we do': the academy offering, with controls to move through the offerings.",
+        caption:
+          "'What we do': the academy offering, with controls to move through the offerings.",
       },
     ],
     caseStudy: {
@@ -267,7 +319,10 @@ export const projects: Project[] = [
       ],
       implementation: [
         { title: "Stack", body: "React, Tailwind CSS and Vite." },
-        { title: "Focus", body: "Responsive layout, clear presentation of services and initiatives, and a consistent interface across pages and screen sizes." },
+        {
+          title: "Focus",
+          body: "Responsive layout, clear presentation of services and initiatives, and a consistent interface across pages and screen sizes.",
+        },
       ],
     },
   },
@@ -318,7 +373,7 @@ export const projects: Project[] = [
     status: "Delivered during internship · Jan – Mar 2026",
     summary:
       "Built frontend experiences for the ShedaHouse academy platform, presenting training programmes and educational opportunities with a focus on responsive design, navigation and a consistent interface.",
-    tech: ["react", "typescript", "tailwind", "vite", "reactRouter"],
+    tech: ["react", "javascript", "tailwind", "vite", "reactRouter"],
     featured: false,
     links: { live: "https://academy.shedahouse.com/" },
     cover: {
@@ -338,6 +393,11 @@ export const projects: Project[] = [
     featured: false,
     note: "A research prototype, not a production security product.",
     links: { code: "https://github.com/Praise-Tech-Dev/AutoSecure" },
+    cover: {
+      src: img.autoSecure,
+      alt: "AutoSecure computer-vision prototype interface.",
+      caption: "AutoSecure prototype.",
+    },
   },
 ];
 
