@@ -5,7 +5,7 @@ import {
   createContactHandler,
   type ContactEmailConfig,
   type ContactTemplateParams,
-} from "../src/server/contact-handler";
+} from "../src/server/contact-handler.js";
 
 let ratelimit: Ratelimit | undefined;
 
