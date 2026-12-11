@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import emailjs from "@emailjs/browser";
 import { FaCircleCheck, FaTriangleExclamation } from "react-icons/fa6";
-
-const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+import { site } from "@/data/site";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_RE = /^[+]?[\d\s\-().]{7,15}$/;
+const PHONE_RE = /^[+]?[\d\s\-().]{7,25}$/;
+
+const isValidContact = (value: string) => {
+  if (value.length <= 254 && EMAIL_RE.test(value)) return true;
+  const digitCount = value.match(/\d/g)?.length ?? 0;
+  return PHONE_RE.test(value) && digitCount >= 7 && digitCount <= 15;
+};
 
 type Errors = { name?: string; contact?: string; message?: string };
 type Notice = { kind: "success" | "error"; text: string } | null;
@@ -34,7 +36,7 @@ export default function ContactForm() {
   const validate = (): Errors => {
     const next: Errors = {};
     if (!name.trim()) next.name = "Please enter your name.";
-    if (!EMAIL_RE.test(contact.trim()) && !PHONE_RE.test(contact.trim())) {
+    if (!isValidContact(contact.trim())) {
       next.contact = "Please enter a valid email address or phone number.";
     }
     if (!message.trim()) next.message = "Please write a message.";
@@ -48,19 +50,34 @@ export default function ContactForm() {
     setErrors(found);
     if (Object.keys(found).length) return;
 
-    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-      setNotice({ kind: "error", text: "The contact form isn't configured yet. Please email me directly instead." });
-      return;
-    }
-
     setSending(true);
     try {
-      // Same three template fields the original form used: name, email, message.
-      await emailjs.send(SERVICE_ID, TEMPLATE_ID, { name, email: contact, message }, PUBLIC_KEY);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          contact: contact.trim(),
+          message: message.trim(),
+          website: honeypot.current?.value ?? "",
+        }),
+      });
+
+      if (response.status === 429) {
+        setNotice({ kind: "error", text: "Too many messages were sent. Please wait 15 minutes, or email me directly." });
+        return;
+      }
+      if (!response.ok) throw new Error(`Contact API returned ${response.status}`);
+      const result: unknown = await response.json();
+      if (typeof result !== "object" || result === null || !("ok" in result) || result.ok !== true) {
+        throw new Error("Contact API returned an invalid response");
+      }
+
       setNotice({ kind: "success", text: "Message sent! I'll get back to you soon." });
       setName(""); setContact(""); setMessage(""); setErrors({});
-    } catch {
-      setNotice({ kind: "error", text: "Something went wrong. Please try again, or email me directly." });
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      setNotice({ kind: "error", text: "We couldn't confirm delivery. Please email me directly instead." });
     } finally {
       setSending(false);
     }
@@ -122,7 +139,12 @@ export default function ContactForm() {
             {notice.kind === "success"
               ? <FaCircleCheck className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               : <FaTriangleExclamation className="mt-0.5 shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />}
-            <p>{notice.text}</p>
+            <p>
+              {notice.text}{" "}
+              {notice.kind === "error" && (
+                <a className="link-inline" href={`mailto:${site.email}`}>{site.email}</a>
+              )}
+            </p>
             <button type="button" onClick={() => setNotice(null)} className="-my-1 -mr-2 px-2 text-muted hover:text-fg" aria-label="Dismiss message">×</button>
           </div>
         )}

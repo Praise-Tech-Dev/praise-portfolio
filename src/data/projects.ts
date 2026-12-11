@@ -132,7 +132,7 @@ export const projects: Project[] = [
         "It is a completed frontend project. Data comes from FakeStoreAPI; there is no custom backend yet.",
       ],
       purpose:
-        "A frontend project exploring how a multi-page admin interface is structured: tables with search, filtering and pagination, validated forms in reusable modals, charts, exports, and shared state.",
+        "A frontend project exploring the development of a multi-page e-commerce management interface, bringing together searchable, filterable and paginated data tables, validated forms in reusable modals, interactive charts, CSV exports, and shared state across different sections. It also provided practical experience integrating APIs and combining server-state management with persistent client-side data.",
       features: [
         "Product and user management",
         "Create, update and delete operations using reusable modals and validated forms",
@@ -178,7 +178,7 @@ export const projects: Project[] = [
       ],
       notice: {
         title: "Why there is no live demo link",
-        body: "The deployed app signs in against FakeStoreAPI's sample users, so a visitor would land on a login they cannot use. The gallery shows the real interface instead, and the source is on GitHub.",
+        body: "The deployed application requires authentication through FakeStoreAPI's sample users. Screenshots of the main workflows are provided for review, alongside the source code on GitHub.",
       },
       next: "A custom backend is planned so that data, authentication and permissions are real rather than simulated. It has not been built yet.",
     },
@@ -189,7 +189,7 @@ export const projects: Project[] = [
     kind: "personal",
     status: "Core app complete · home page unfinished",
     summary:
-      "Built a recipe discovery application with API integration, allowing users to browse, search, filter, sort and explore recipes through a responsive interface.",
+      "Built a recipe discovery application with API integration, allowing users to browse, search, filter, sort, save, and explore recipes through a responsive interface. The project focuses on a complete recipe browsing experience, with features for managing saved recipes and navigating between recipe listings and details.",
     tech: ["react", "javascript", "tanstackQuery", "tanstackStore", "tailwind"],
     featured: true,
     links: {
@@ -222,7 +222,7 @@ export const projects: Project[] = [
         "It is a frontend engineering project built on a public sample API (DummyJSON), not a commercial recipe platform.",
       ],
       purpose:
-        "A project for practising the parts of a data-driven frontend that are easy to get subtly wrong: separating server state from client state, keeping search and filters in the URL, and keeping a list fast as it is searched and paged.",
+        "Built NomNom to develop experience creating data-driven frontend applications that interact with external APIs. The project provided practical experience with TanStack Query and TanStack Store for managing server and client state, alongside features such as debounced search, URL-based filtering, pagination, and recipe prefetching.",
       features: [
         "400ms debounced search",
         "Filtering by tag and meal type; sorting by name, cooking time or rating, ascending or descending",
@@ -280,9 +280,9 @@ export const projects: Project[] = [
     title: "ShedaHouse Website",
     kind: "professional",
     client: "ShedaHouse",
-    status: "Delivered during internship · Jan – Mar 2026",
+    status: "Built during internship · Jan – Mar 2026",
     summary:
-      "Developed frontend interfaces for the ShedaHouse company website, presenting its services, agency, academy, community and creative offerings.",
+      "A company website developed during my frontend development internship at ShedaHouse, a creative hub in Ibadan. The website presents the organisation's services, academy, community, and creative initiatives.",
     tech: ["react", "javascript", "tailwind", "vite", "framerMotion"],
     featured: true,
     links: { live: "https://sheda-house.netlify.app/" },
@@ -308,7 +308,7 @@ export const projects: Project[] = [
       overview: [
         "The public website for ShedaHouse, a creative hub in Ibadan, built during my frontend internship there.",
       ],
-      role: "Frontend Developer Intern. I translated company requirements into the website's responsive React interface. This is company work, not a personal demo.",
+      role: "As a Frontend Developer Intern, I worked on translating the company's requirements into responsive web interfaces, implementing page layouts, interactive sections, and website components using React and Tailwind CSS.The version showcased here is my internship implementation, independently deployed on Netlify. It is not the version currently used on the company's website.",
       features: [
         "Company information and services",
         "Agency and academy offerings",
@@ -318,7 +318,7 @@ export const projects: Project[] = [
         "Responsive page layouts",
       ],
       implementation: [
-        { title: "Stack", body: "React, Tailwind CSS and Vite." },
+        { title: "Stack", body: "React, JavaScript, Tailwind CSS and Vite." },
         {
           title: "Focus",
           body: "Responsive layout, clear presentation of services and initiatives, and a consistent interface across pages and screen sizes.",

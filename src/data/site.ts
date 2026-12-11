@@ -5,9 +5,9 @@ export const site = {
   intro:
     "I build responsive, pixel-perfect web applications using React, TypeScript and modern web technologies. I enjoy solving complex problems, writing clean and maintainable code, and creating intuitive experiences that make applications easier to use.",
   about: [
-    "I'm a Computer Science student at the University of Ibadan and a frontend-focused software engineer who enjoys building functional, responsive web applications.",
-    "Through my software engineering internship at Crop2Cash, I've gained experience working with frontend applications, API integration, dashboard interfaces and data presentation. Previously, at ShedaHouse, I contributed to the development of a company website and an academy platform, strengthening my experience with React and modern frontend development.",
-    "I enjoy understanding how applications work beyond the interface, from managing application state to integrating APIs and structuring maintainable code. I'm currently expanding my backend engineering skills with Python and Django as I work towards becoming a well-rounded software engineer.",
+    "I'm a Computer Science student at the University of Ibadan and a software developer interested in building practical, user-focused applications. I enjoy working across the development process, from creating intuitive interfaces to understanding the systems and logic that power them.",
+    "Through my software engineering internships at Crop2Cash and ShedaHouse, I've gained practical experience building web applications, developing interactive interfaces, integrating APIs, and working with data visualisation. I work with technologies such as React, JavaScript, TypeScript, and Tailwind CSS, while expanding my backend development skills with Python and Django through independent projects.",
+    "I value thoughtful problem-solving, attention to detail, and continuously improving how I approach software development. I'm always interested in exploring new ideas and learning through hands-on projects.",
   ],
   location: "Ibadan, Nigeria",
   email: "spraiseadeogun2@gmail.com",
@@ -19,7 +19,8 @@ export const site = {
    * RESUME: to update it, replace public/resume/Praise-Adeogun-Resume.pdf
    * (keep the file name) and redeploy. Or set VITE_RESUME_URL to an external link.
    */
-  resumeUrl: import.meta.env.VITE_RESUME_URL || "/resume/Praise-Adeogun-Resume.pdf",
+  resumeUrl:
+    import.meta.env.VITE_RESUME_URL || "/resume/Praise-Adeogun-Resume.pdf",
 } as const;
 
 export const navItems = [
